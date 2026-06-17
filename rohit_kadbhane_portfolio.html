@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Kadbhane — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink-muted: #5a5a5a;
+    --ink-subtle: #999;
+    --surface: #ffffff;
+    --surface-2: #f7f7f5;
+    --surface-3: #f0efeb;
+    --accent: #1a43cc;
+    --accent-light: #e8edfb;
+    --accent-mid: #4466dd;
+    --green: #0a6b3a;
+    --green-light: #e0f2ea;
+    --amber: #7a4b00;
+    --amber-light: #fef3d8;
+    --rule: rgba(0,0,0,0.09);
+    --radius: 10px;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ─── LAYOUT ─── */
+  section { padding: 5rem 2rem; max-width: 860px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  h2.section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    margin-bottom: 2.5rem;
+    color: var(--ink);
+  }
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 0; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 88vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  h1.hero-name {
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  h1.hero-name span { color: var(--accent); }
+  .hero-title {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-tagline {
+    font-size: 1.55rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+    color: var(--ink);
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1.4rem;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border: 1.5px solid var(--accent); }
+  .btn-primary:hover { background: #132fa3; border-color: #132fa3; }
+  .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--rule); }
+  .btn-secondary:hover { border-color: var(--ink-muted); }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .stat-label { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+  /* ─── ABOUT ─── */
+  #about p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+  }
+  .value-prop {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .value-prop p { font-size: 0.95rem; color: var(--accent); font-weight: 500; margin: 0; line-height: 1.6; }
+
+  /* ─── SKILLS ─── */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .skill-card {
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+  .skill-card h3 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    border: 1px solid transparent;
+  }
+  .tag-blue { background: var(--accent-light); color: var(--accent); border-color: rgba(26,67,204,0.15); }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .tag-amber { background: var(--amber-light); color: var(--amber); }
+  .tag-gray { background: var(--surface-3); color: var(--ink-muted); }
+  .skill-card.full { grid-column: 1 / -1; }
+
+  /* ─── PROJECTS ─── */
+  .project-card {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { border-color: rgba(26,67,204,0.3); box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+  .project-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-subtle);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+  .project-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .project-desc { font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 1.25rem; line-height: 1.65; }
+  .project-meta { display: flex; flex-direction: column; gap: 0.8rem; }
+  .meta-row { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 13px; }
+  .meta-label {
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 80px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-top: 2px;
+  }
+  .meta-content { color: var(--ink-muted); line-height: 1.5; }
+  .tech-stack { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 1rem; }
+  .tech { font-family: var(--mono); font-size: 11px; padding: 2px 8px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: 4px; color: var(--ink-muted); }
+  .impact-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 100px;
+    margin-top: 1rem;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-entry { padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+  .exp-entry:last-child { border-bottom: none; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem; }
+  .exp-role { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-subtle);
+    padding: 2px 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .exp-company { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+  .exp-list { list-style: none; }
+  .exp-list li {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    padding: 0.3rem 0 0.3rem 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-list li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .exp-skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 1rem; }
+
+  /* ─── EDUCATION ─── */
+  .edu-card {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 1.5rem;
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .edu-degree { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .edu-uni { font-size: 13px; color: var(--ink-muted); }
+  .edu-year { font-family: var(--mono); font-size: 12px; color: var(--ink-subtle); }
+
+  /* ─── CERTIFICATIONS ─── */
+  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .cert-card {
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .cert-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .cert-org { font-size: 12px; color: var(--accent); font-weight: 500; }
+  .cert-year { font-size: 11px; color: var(--ink-subtle); font-family: var(--mono); }
+
+  /* ─── ACHIEVEMENTS ─── */
+  .achievement-list { list-style: none; }
+  .achievement-list li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .achievement-list li:last-child { border-bottom: none; }
+  .ach-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--accent-light);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .ach-text { font-size: 14px; color: var(--ink); line-height: 1.6; padding-top: 4px; }
+  .ach-text strong { font-weight: 600; }
+
+  /* ─── CONTACT ─── */
+  #contact { max-width: 860px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2rem; }
+  .contact-item {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.15s;
+  }
+  .contact-item:hover { border-color: var(--accent); }
+  .contact-icon {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-subtle); font-weight: 600; }
+  .contact-value { font-size: 13px; font-weight: 500; color: var(--ink); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--ink-subtle);
+    font-family: var(--mono);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .skills-grid, .cert-grid, .contact-grid { grid-template-columns: 1fr; }
+    .skill-card.full { grid-column: 1; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1rem; }
+    #hero { padding: 0 1rem; }
+    h2.section-title { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">rohit.dev</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Available · Immediate Joiner</div>
+  <h1 class="hero-name">Rohit<br><span>Kadbhane.</span></h1>
+  <p class="hero-title">Backend Developer &amp; Automation Engineer</p>
+  <p class="hero-tagline">I build systems that work while you sleep — automating workflows, connecting APIs, and turning complex logic into clean, reliable code.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    <a href="mailto:kadbhanerohit99@gmail.com" class="btn btn-secondary">kadbhanerohit99@gmail.com</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Projects shipped</div>
+    </div>
+    <div>
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years building</div>
+    </div>
+    <div>
+      <div class="stat-num">2×</div>
+      <div class="stat-label">Hackathon winner</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2 class="section-title">Building real things,<br>not just demos.</h2>
+  <p>I'm a B.Sc. Computer Science graduate with a passion for building backend systems and intelligent automations that solve tangible, everyday problems. From farmers managing supply chains to students tracking progress, I've consistently focused on software that creates real-world impact — not just code that looks good on paper.</p>
+  <p>My strength is in picking up new tools fast and shipping. Whether it's integrating OpenAI's API, orchestrating workflows with N8N, or designing a full data pipeline with Python — I move from idea to working system quickly. I thrive at the intersection of automation, backend logic, and system design, and I use AI-assisted tooling (GitHub Copilot, Cursor) as a force multiplier to write better code, faster.</p>
+  <p>I've completed real production-grade projects spanning WhatsApp automation, supply chain systems, AI-powered document analysis, and code review agents. I've also interned at two software companies in an engineering capacity, giving me hands-on experience with Agile, CI/CD, and cross-functional collaboration.</p>
+  <div class="value-prop">
+    <p>If you need someone who can architect a backend system, automate a business workflow, or build an AI-powered tool — and ship it end-to-end — I'm that person. I'm an immediate joiner, open to Pune, Mumbai, and remote, and ready to add value from day one.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">What I work with.</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <h3>Programming &amp; Development</h3>
+      <div class="skill-tags">
+        <span class="tag tag-blue">Python</span>
+        <span class="tag tag-blue">OOP</span>
+        <span class="tag tag-blue">Java</span>
+        <span class="tag tag-blue">C / C++</span>
+        <span class="tag tag-blue">C#</span>
+        <span class="tag tag-blue">ASP.NET</span>
+        <span class="tag tag-blue">REST APIs</span>
+        <span class="tag tag-blue">Shell Scripting</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Tools &amp; Automation</h3>
+      <div class="skill-tags">
+        <span class="tag tag-green">N8N</span>
+        <span class="tag tag-green">Git / GitHub</span>
+        <span class="tag tag-green">GitHub Copilot</span>
+        <span class="tag tag-green">Cursor</span>
+        <span class="tag tag-green">OpenAI API</span>
+        <span class="tag tag-green">LangChain</span>
+        <span class="tag tag-green">Docker (basics)</span>
+        <span class="tag tag-green">Jira</span>
+        <span class="tag tag-green">CI/CD Pipelines</span>
+        <span class="tag tag-green">Linux / Ubuntu</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Databases</h3>
+      <div class="skill-tags">
+        <span class="tag tag-amber">SQL Server</span>
+        <span class="tag tag-amber">MySQL</span>
+        <span class="tag tag-amber">MongoDB</span>
+        <span class="tag tag-amber">Elasticsearch</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Web Technology</h3>
+      <div class="skill-tags">
+        <span class="tag tag-blue">HTML5</span>
+        <span class="tag tag-blue">CSS3</span>
+        <span class="tag tag-blue">JavaScript</span>
+        <span class="tag tag-blue">React.js (basics)</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>AI &amp; Data</h3>
+      <div class="skill-tags">
+        <span class="tag tag-green">NLP / TF-IDF</span>
+        <span class="tag tag-green">OpenAI API</span>
+        <span class="tag tag-green">Data Analytics</span>
+        <span class="tag tag-green">Salesforce AI</span>
+        <span class="tag tag-green">Agentic Workflows</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="tag tag-gray">Fast Learner</span>
+        <span class="tag tag-gray">Problem Solving</span>
+        <span class="tag tag-gray">Agile / Scrum</span>
+        <span class="tag tag-gray">Root Cause Analysis</span>
+        <span class="tag tag-gray">Documentation</span>
+        <span class="tag tag-gray">Cross-functional Collaboration</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">Things I've built.</h2>
+
+  <!-- Project 1 -->
+  <div class="project-card">
+    <div class="project-number">01</div>
+    <h3>WhatsApp Message Automation System</h3>
+    <p class="project-desc">A no-code/low-code automation pipeline that sends personalized, trigger-based WhatsApp messages at scale — eliminating repetitive manual outreach for businesses and individuals.</p>
+    <div class="project-meta">
+      <div class="meta-row">
+        <span class="meta-label">Problem</span>
+        <span class="meta-content">Businesses spend enormous time sending routine WhatsApp messages — reminders, confirmations, follow-ups — one by one, with no system to automate or track them.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Features</span>
+        <span class="meta-content">Event-triggered message dispatch, customizable message templates with dynamic variables, webhook integration, delivery status tracking, schedule-based campaigns, and multi-recipient routing.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">My Role</span>
+        <span class="meta-content">Sole system designer and developer. Designed the entire N8N workflow, configured API integrations, built test flows, and documented the system end-to-end.</span>
+      </div>
+    </div>
+    <div class="tech-stack">
+      <span class="tech">N8N</span>
+      <span class="tech">WhatsApp API</span>
+      <span class="tech">Webhooks</span>
+      <span class="tech">REST APIs</span>
+      <span class="tech">JSON</span>
+    </div>
+    <span class="impact-badge">↑ Eliminated 100% of manual messaging effort in tested workflows</span>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-card">
+    <div class="project-number">02</div>
+    <h3>Farmer Supply Chain Management System</h3>
+    <p class="project-desc">An end-to-end web platform that digitises the agricultural supply chain — connecting farmers, distributors, and buyers in a single transparent system to reduce waste and improve margins.</p>
+    <div class="project-meta">
+      <div class="meta-row">
+        <span class="meta-label">Problem</span>
+        <span class="meta-content">Farmers lack visibility into buyer demand, pricing trends, and inventory levels, leading to overproduction, spoilage, and middleman exploitation.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Features</span>
+        <span class="meta-content">Inventory and harvest tracking, real-time price visibility, buyer-seller matching, order and delivery management, reporting dashboards, and role-based access for farmers vs. buyers vs. admins.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">My Role</span>
+        <span class="meta-content">Full-stack developer. Designed the database schema, built backend logic and REST APIs, and implemented the frontend interface and reporting module.</span>
+      </div>
+    </div>
+    <div class="tech-stack">
+      <span class="tech">Python</span>
+      <span class="tech">MySQL</span>
+      <span class="tech">REST API</span>
+      <span class="tech">HTML/CSS</span>
+      <span class="tech">JavaScript</span>
+    </div>
+    <span class="impact-badge">↑ Reduced supply chain friction for end-to-end traceability</span>
+  </div>
+
+  <!-- Project 3 -->
+  <div class="project-card">
+    <div class="project-number">03</div>
+    <h3>Student Management System</h3>
+    <p class="project-desc">A comprehensive CRUD-based platform for educational institutions to manage student records, attendance, grades, and reports in one centralised system — replacing scattered spreadsheets and paperwork.</p>
+    <div class="project-meta">
+      <div class="meta-row">
+        <span class="meta-label">Problem</span>
+        <span class="meta-content">Schools and colleges still manage student data across multiple disconnected files, causing data inconsistency, slow reporting, and administrative overhead.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Features</span>
+        <span class="meta-content">Student registration and profile management, attendance tracking, grade entry and report card generation, admin and teacher role separation, and exportable data reports.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">My Role</span>
+        <span class="meta-content">System designer and backend developer. Defined data models, implemented CRUD operations, built the authentication layer, and created automated report generation.</span>
+      </div>
+    </div>
+    <div class="tech-stack">
+      <span class="tech">Python</span>
+      <span class="tech">SQL Server</span>
+      <span class="tech">OOP</span>
+      <span class="tech">HTML/CSS</span>
+    </div>
+    <span class="impact-badge">↑ Centralised all student data, eliminated manual reporting</span>
+  </div>
+
+  <!-- Project 4 -->
+  <div class="project-card">
+    <div class="project-number">04</div>
+    <h3>AI Resume Analyser</h3>
+    <p class="project-desc">An intelligent Python tool that parses resume documents, extracts key information using NLP, and scores them against job description requirements — fully automated, end-to-end.</p>
+    <div class="project-meta">
+      <div class="meta-row">
+        <span class="meta-label">Problem</span>
+        <span class="meta-content">Manually screening hundreds of resumes for keyword alignment and role fit is slow and subjective. Recruiters need a consistent, automated scoring engine.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Features</span>
+        <span class="meta-content">Text extraction from PDF/DOCX, TF-IDF keyword matching against job descriptions, OpenAI API integration for contextual scoring, structured reports stored in SQL Server, and 100% automated document processing pipeline.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">My Role</span>
+        <span class="meta-content">Sole developer. Designed the NLP pipeline from scratch using modular OOP architecture, integrated the OpenAI API for analysis, and implemented full output validation.</span>
+      </div>
+    </div>
+    <div class="tech-stack">
+      <span class="tech">Python</span>
+      <span class="tech">OpenAI API</span>
+      <span class="tech">NLP / TF-IDF</span>
+      <span class="tech">SQL Server</span>
+      <span class="tech">Git</span>
+    </div>
+    <span class="impact-badge">↑ 100% automated document processing with zero manual intervention</span>
+  </div>
+
+  <!-- Project 5 -->
+  <div class="project-card">
+    <div class="project-number">05</div>
+    <h3>AI-Assisted Code Review Automation Agent</h3>
+    <p class="project-desc">An agentic Python utility that monitors GitHub pull requests, indexes the codebase, and automatically generates code improvement suggestions — bringing AI-powered review into any CI/CD workflow.</p>
+    <div class="project-meta">
+      <div class="meta-row">
+        <span class="meta-label">Problem</span>
+        <span class="meta-content">Code review is often a bottleneck in development cycles. Teams need a way to surface issues and suggestions instantly, without waiting for a human reviewer.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Features</span>
+        <span class="meta-content">Automated GitHub PR analysis, codebase indexing with Elasticsearch, OpenAI-powered suggestions, REST API integration layer, structured reporting, and root cause flagging for performance bottlenecks.</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">My Role</span>
+        <span class="meta-content">System architect and lead developer. Designed the agentic pipeline, built REST API integrations, implemented Elasticsearch indexing, and used GitHub Copilot and Cursor to accelerate development.</span>
+      </div>
+    </div>
+    <div class="tech-stack">
+      <span class="tech">Python</span>
+      <span class="tech">OpenAI API</span>
+      <span class="tech">REST API</span>
+      <span class="tech">MongoDB</span>
+      <span class="tech">Elasticsearch</span>
+      <span class="tech">GitHub</span>
+    </div>
+    <span class="impact-badge">↑ Streamlined continuous code quality monitoring in CI/CD</span>
+  </div>
+
+</section>
+
+<hr class="rule">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Where I've worked.</h2>
+
+  <div class="exp-entry">
+    <div class="exp-header">
+      <div class="exp-role">Associate Software Engineer</div>
+      <span class="exp-period">Dec 2025 – Apr 2026</span>
+    </div>
+    <div class="exp-company">Sofsyst Software &amp; Systems Pvt. Ltd., Nashik</div>
+    <ul class="exp-list">
+      <li>Developed Python automation scripts for backend workflows, leveraging GitHub Copilot to reduce manual processing effort and accelerate script generation.</li>
+      <li>Executed structured debugging and root cause analysis to resolve system-level performance bottlenecks within Agile sprint cycles.</li>
+      <li>Collaborated cross-functionally to translate client requirements into software designs; maintained Git/GitHub version control, authored API documentation, and enforced CI/CD coding standards.</li>
+      <li>Ensured data integrity and software quality through structured test case design and validation workflows.</li>
+    </ul>
+    <div class="exp-skills">
+      <span class="tag tag-blue">Python</span><span class="tag tag-green">GitHub Copilot</span><span class="tag tag-gray">Agile</span><span class="tag tag-gray">Git</span><span class="tag tag-amber">CI/CD</span>
+    </div>
+  </div>
+
+  <div class="exp-entry">
+    <div class="exp-header">
+      <div class="exp-role">Software Engineering Intern</div>
+      <span class="exp-period">Feb 2025 – Oct 2025</span>
+    </div>
+    <div class="exp-company">Fluelite Solution, Nashik</div>
+    <ul class="exp-list">
+      <li>Wrote and maintained Python scripting modules for backend automation, tracking the defect backlog and executing structured SDLC debugging workflows to ensure zero-defect deliverables.</li>
+      <li>Used AI-assisted tools including GitHub Copilot and Cursor for code suggestions and continuous process improvement.</li>
+      <li>Contributed to knowledge base documentation for software maintenance and audit compliance.</li>
+    </ul>
+    <div class="exp-skills">
+      <span class="tag tag-blue">Python</span><span class="tag tag-green">Cursor</span><span class="tag tag-gray">SDLC</span><span class="tag tag-gray">Documentation</span>
+    </div>
+  </div>
+
+  <div class="exp-entry">
+    <div class="exp-header">
+      <div class="exp-role">Project Developer — WhatsApp Automation System</div>
+      <span class="exp-period">2024</span>
+    </div>
+    <div class="exp-company">Independent Project</div>
+    <ul class="exp-list">
+      <li>Designed and implemented a full trigger-based messaging automation pipeline using N8N and the WhatsApp API.</li>
+      <li>Built webhook integrations for event-driven message dispatch, configured multi-step workflows, and validated delivery across test scenarios.</li>
+      <li>Documented the system for deployment handoff and future maintainability.</li>
+    </ul>
+    <div class="exp-skills">
+      <span class="tag tag-green">N8N</span><span class="tag tag-blue">Webhooks</span><span class="tag tag-blue">REST APIs</span><span class="tag tag-gray">System Design</span>
+    </div>
+  </div>
+
+  <div class="exp-entry">
+    <div class="exp-header">
+      <div class="exp-role">System Designer — Farmer Supply Chain Platform</div>
+      <span class="exp-period">2023</span>
+    </div>
+    <div class="exp-company">Independent Project</div>
+    <ul class="exp-list">
+      <li>Designed the complete database schema and backend architecture for a multi-role supply chain platform targeting agricultural stakeholders.</li>
+      <li>Implemented inventory tracking, buyer-seller matching, and real-time price visibility modules using Python and MySQL.</li>
+      <li>Built and tested role-based access control, ensuring data separation between farmers, distributors, and admins.</li>
+    </ul>
+    <div class="exp-skills">
+      <span class="tag tag-blue">Python</span><span class="tag tag-amber">MySQL</span><span class="tag tag-blue">REST API</span><span class="tag tag-gray">System Design</span>
+    </div>
+  </div>
+
+</section>
+
+<hr class="rule">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic background.</h2>
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">B.Sc. Computer Science</div>
+      <div class="edu-uni">Savitribai Phule Pune University (SPPU)</div>
+    </div>
+    <div class="edu-year">2020 – 2024</div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Certifications</div>
+  <h2 class="section-title">Credentials earned.</h2>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-title">Salesforce Certified AI Associate</div>
+      <div class="cert-org">Salesforce</div>
+      <div class="cert-year">2024</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-title">AI Engineer Certified</div>
+      <div class="cert-org">Unstop</div>
+      <div class="cert-year">2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-title">Data Analytics Job Simulation</div>
+      <div class="cert-org">Deloitte</div>
+      <div class="cert-year">2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-title">AI-Augmented Development</div>
+      <div class="cert-org">GitHub Copilot / Cursor (Practical)</div>
+      <div class="cert-year">2024–2025</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Achievements</div>
+  <h2 class="section-title">Wins along the way.</h2>
+  <ul class="achievement-list">
+    <li>
+      <div class="ach-icon">🏆</div>
+      <div class="ach-text"><strong>2× Hackathon Winner</strong> — Competed in 6+ hackathons and secured first-place finishes in two, demonstrating the ability to ideate, prototype, and ship working products under time pressure.</div>
+    </li>
+    <li>
+      <div class="ach-icon">🤖</div>
+      <div class="ach-text"><strong>Salesforce Certified AI Associate</strong> — Earned a vendor-certified credential in AI fundamentals, demonstrating applied knowledge of AI tools and responsible AI practices.</div>
+    </li>
+    <li>
+      <div class="ach-icon">📊</div>
+      <div class="ach-text"><strong>Deloitte Data Analytics Simulation</strong> — Completed Deloitte's data analytics job simulation, applying data interpretation and business analysis skills to real-world professional scenarios.</div>
+    </li>
+    <li>
+      <div class="ach-icon">⚙️</div>
+      <div class="ach-text"><strong>End-to-End AI Tool Delivered</strong> — Built and shipped the AI Resume Analyser as a fully functional tool with 100% automated document processing and zero manual intervention required at runtime.</div>
+    </li>
+    <li>
+      <div class="ach-icon">🚀</div>
+      <div class="ach-text"><strong>Full Production Internship at 2 Companies</strong> — Delivered real automation and backend engineering work at Sofsyst and Fluelite during internship and employment — not just shadow roles, but active contributions to live projects.</div>
+    </li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's build something.</h2>
+  <div class="contact-grid">
+    <a class="contact-item" href="mailto:kadbhanerohit99@gmail.com">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">kadbhanerohit99@gmail.com</div>
+      </div>
+    </a>
+    <a class="contact-item" href="tel:+919420413840">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.84 11.12a19.79 19.79 0 01-3.07-8.67A2 2 0 012.75 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.12 6.12l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+91 9420413840</div>
+      </div>
+    </a>
+    <a class="contact-item" href="https://linkedin.com/in/rohit-kadbhane" target="_blank">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">linkedin.com/in/rohit-kadbhane</div>
+      </div>
+    </a>
+    <a class="contact-item" href="https://github.com/rohit-kadbhane" target="_blank">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-value">github.com/rohit-kadbhane</div>
+      </div>
+    </a>
+  </div>
+  <p style="font-size:13px; color: var(--ink-muted); margin-top: 0.5rem;">
+    📍 Based in Maharashtra — open to Pune, Mumbai, and remote roles. Immediate joiner.
+  </p>
+</section>
+
+<footer>
+  <p>Rohit Bhaskar Kadbhane · Backend Developer &amp; Automation Engineer · 2025</p>
+</footer>
+
+</body>
+</html>
